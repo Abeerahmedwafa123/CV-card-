@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Abir Wafa — Identity Card</title>
+
+  <style>
+    /* =========================================================
+       DESIGN VARIABLES — edit these to restyle the whole card
+       ========================================================= */
+    :root {
+      /* Colours */
+      --colour-page-top: #07111f;
+      --colour-page-bottom: #102a46;
+      --colour-card-deep: #06172d;
+      --colour-card-main: #0b2d51;
+      --colour-card-metal: #1b456c;
+      --colour-card-highlight: #2d628d;
+      --colour-gold-dark: #8f6517;
+      --colour-gold: #d6ad48;
+      --colour-gold-light: #f7e4a4;
+      --colour-beige: #e7d7b7;
+      --colour-beige-soft: #f4ead8;
+      --colour-ink: #fffaf0;
+      --colour-ink-muted: #d8d5cf;
+      --colour-label: #c8ab73;
+      --colour-edge: rgba(255, 239, 193, 0.42);
+      --colour-line: rgba(231, 215, 183, 0.22);
+      --colour-sheen: rgba(255, 255, 255, 0.13);
+      --colour-shadow: rgba(0, 0, 0, 0.48);
+      --colour-focus: #fff0a8;
+      --colour-disabled: #7f8993;
+      --colour-disabled-bg: rgba(255, 255, 255, 0.06);
+      --colour-button-text: #15253b;
+      --colour-fallback: #d6ad48;
+      --colour-fallback-text: #07172d;
+      --colour-page-glow: rgba(45, 98, 141, 0.34);
+      --colour-shadow-soft: rgba(0, 0, 0, 0.28);
+      --colour-shadow-lifted: rgba(0, 0, 0, 0.27);
+      --colour-card-inner-edge: rgba(255, 255, 255, 0.15);
+      --colour-card-inner-edge-lifted: rgba(255, 255, 255, 0.16);
+      --colour-ring-edge: rgba(247, 228, 164, 0.34);
+      --colour-ring-glow: rgba(214, 173, 72, 0.09);
+      --colour-sheen-overlay: rgba(255, 255, 255, 0.07);
+      --colour-photo-edge: rgba(247, 228, 164, 0.58);
+      --colour-name-shadow: rgba(0, 0, 0, 0.25);
+      --colour-social-hover: rgba(255, 255, 255, 0.07);
+      --colour-button-edge: rgba(247, 228, 164, 0.64);
+      --colour-button-shadow: rgba(0, 0, 0, 0.3);
+      --colour-ray-bright: rgba(255, 224, 132, 0.17);
+      --colour-ray-soft: rgba(214, 173, 72, 0.045);
+      --colour-sparkle: rgba(255, 239, 176, 0.92);
+      --colour-sparkle-soft: rgba(214, 173, 72, 0.52);
+
+      /* True physical card dimensions */
+      --card-width: 85.6mm;
+      --card-height: 54mm;
+      --card-ratio: 1.585185;
+      --display-card-width: 132mm;
+
+      /* Page sizes */
+      --page-min-height: 100svh;
+      --page-padding: 16px;
+      --page-gap: 22px;
+      --stage-width: min(var(--display-card-width), calc(100vw - (var(--page-padding) * 2)));
+      --stage-height: calc(var(--stage-width) / var(--card-ratio));
+
+      /* Card spacing */
+      --card-padding-top: 16px;
+      --card-padding-right: 16px;
+      --card-padding-bottom: 14px;
+      --card-padding-left: 16px;
+      --column-gap: 14px;
+      --left-column-width: 34%;
+      --profile-gap: 7px;
+      --contact-gap: 1px;
+      --social-gap: 0px;
+      --brand-gap: 6px;
+      --contact-list-top-space: 22px;
+      --contact-padding-block: 2px;
+      --contact-padding-inline: 2px;
+
+      /* Component sizes */
+      --photo-size: 122px;
+      --logo-mark-size: 25px;
+      --decorative-ring-size: 180px;
+      --contact-min-height: 36px;
+      --tap-size: 48px;
+      --icon-size: 22px;
+      --button-min-height: 44px;
+      --button-padding-inline: 20px;
+      --focus-width: 2px;
+      --focus-offset: 2px;
+      --edge-width: 1px;
+      --divider-width: 1px;
+      --fallback-inset: 7%;
+      --photo-position-y: 28%;
+      --button-active-shift: 1px;
+
+      /* Typography */
+      --font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --font-name-size: 22px;
+      --font-role-size: 12.5px;
+      --font-organisation-size: 11.5px;
+      --font-contact-label-size: 8.4px;
+      --font-contact-value-size: 11px;
+      --font-monogram-size: 34px;
+      --font-button-size: 14px;
+      --font-brand-size: 9px;
+      --line-height-tight: 1.05;
+      --line-height-normal: 1.24;
+      --letter-spacing-name: 0.01em;
+      --letter-spacing-label: 0.14em;
+      --letter-spacing-brand: 0.16em;
+      --font-weight-regular: 650;
+      --font-weight-medium: 750;
+      --font-weight-bold: 850;
+
+      /* Radii */
+      --card-radius: 12px;
+      --photo-radius: 13px;
+      --fallback-radius: 50%;
+      --button-radius: 999px;
+      --social-radius: 10px;
+
+      /* Effects */
+      --card-shadow: 0 18px 38px var(--colour-shadow), 0 4px 10px rgba(0, 0, 0, 0.28);
+      --button-shadow: 0 8px 20px var(--colour-button-shadow);
+      --photo-shadow: 0 5px 14px rgba(0, 0, 0, 0.32);
+      --gold-glow: 0 0 12px rgba(214, 173, 72, 0.22);
+      --tilt-perspective: 900px;
+      --tilt-maximum: 2.2deg;
+      --tilt-lift: -2px;
+      --motion-duration: 180ms;
+      --motion-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+      --ray-field-size: min(1120px, 142vw);
+      --ray-spin-duration: 34s;
+      --sparkle-duration: 4.8s;
+      --sparkle-size: 3px;
+      --sparkle-large-size: 5px;
+      --background-effect-blur: 0.2px;
+    }
+
+    /* =========================================================
+       PAGE AND CENTRING
+       ========================================================= */
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: var(--page-min-height);
+      margin: 0;
+    }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      padding: var(--page-padding);
+      overflow-x: hidden;
+      color: var(--colour-ink);
+      font-family: var(--font-family);
+      background:
+        radial-gradient(circle at 50% 30%, var(--colour-page-glow), transparent 34%),
+        linear-gradient(145deg, var(--colour-page-top), var(--colour-page-bottom));
+    }
+
+    /* Golden rays and star-like sparkles behind the card */
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: -2;
+      left: 50%;
+      top: 50%;
+      width: var(--ray-field-size);
+      aspect-ratio: 1;
+      pointer-events: none;
+      background:
+        repeating-conic-gradient(
+          from 7deg,
+          transparent 0deg 8deg,
+          var(--colour-ray-soft) 9deg 12deg,
+          var(--colour-ray-bright) 13deg,
+          transparent 17deg 27deg
+        );
+      filter: blur(var(--background-effect-blur));
+      mask-image: radial-gradient(circle, black 0 18%, rgba(0, 0, 0, 0.88) 33%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle, black 0 18%, rgba(0, 0, 0, 0.88) 33%, transparent 72%);
+      transform: translate(-50%, -50%) rotate(0deg);
+      animation: ray-turn var(--ray-spin-duration) linear infinite;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 16% 24%, var(--colour-sparkle) 0 var(--sparkle-size), transparent calc(var(--sparkle-size) + 1px)),
+        radial-gradient(circle at 82% 18%, var(--colour-sparkle-soft) 0 var(--sparkle-large-size), transparent calc(var(--sparkle-large-size) + 1px)),
+        radial-gradient(circle at 11% 72%, var(--colour-sparkle-soft) 0 var(--sparkle-size), transparent calc(var(--sparkle-size) + 1px)),
+        radial-gradient(circle at 89% 68%, var(--colour-sparkle) 0 var(--sparkle-size), transparent calc(var(--sparkle-size) + 1px)),
+        radial-gradient(circle at 28% 84%, var(--colour-sparkle) 0 var(--sparkle-size), transparent calc(var(--sparkle-size) + 1px)),
+        radial-gradient(circle at 72% 86%, var(--colour-sparkle-soft) 0 var(--sparkle-large-size), transparent calc(var(--sparkle-large-size) + 1px)),
+        radial-gradient(circle at 36% 15%, var(--colour-sparkle-soft) 0 var(--sparkle-size), transparent calc(var(--sparkle-size) + 1px)),
+        radial-gradient(circle at 64% 29%, var(--colour-sparkle) 0 var(--sparkle-size), transparent calc(var(--sparkle-size) + 1px));
+      opacity: 0.7;
+      transform: scale(0.985);
+      animation: sparkle-pulse var(--sparkle-duration) ease-in-out infinite alternate;
+    }
+
+    @keyframes ray-turn {
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    @keyframes sparkle-pulse {
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0.55;
+        transform: scale(1.02);
+      }
+    }
+
+    .card-presentation {
+      display: grid;
+      justify-items: center;
+      gap: var(--page-gap);
+    }
+
+    .card-stage {
+      width: var(--stage-width);
+      height: var(--stage-height);
+      perspective: var(--tilt-perspective);
+    }
+
+    /* =========================================================
+       THE IDENTITY CARD OBJECT
+       ========================================================= */
+    .identity-card {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: var(--left-column-width) 1fr;
+      gap: var(--column-gap);
+      width: 100%;
+      height: 100%;
+      padding: var(--card-padding-top) var(--card-padding-right) var(--card-padding-bottom) var(--card-padding-left);
+      overflow: hidden;
+      border: var(--edge-width) solid var(--colour-edge);
+      border-radius: var(--card-radius);
+      background:
+        linear-gradient(112deg, transparent 0 36%, var(--colour-sheen) 47%, transparent 58%),
+        linear-gradient(150deg, var(--colour-card-highlight) 0%, var(--colour-card-main) 29%, var(--colour-card-deep) 68%, var(--colour-card-metal) 100%);
+      box-shadow: var(--card-shadow), inset 0 var(--edge-width) 0 var(--colour-card-inner-edge);
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--tilt-z, 0px));
+      transform-style: preserve-3d;
+      transition: transform var(--motion-duration) var(--motion-easing), box-shadow var(--motion-duration) var(--motion-easing);
+      will-change: transform;
+    }
+
+    .identity-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: var(--decorative-ring-size);
+      height: var(--decorative-ring-size);
+      right: calc(var(--decorative-ring-size) * -0.48);
+      top: calc(var(--decorative-ring-size) * -0.48);
+      border: var(--edge-width) solid var(--colour-ring-edge);
+      border-radius: var(--fallback-radius);
+      box-shadow: inset 0 0 24px var(--colour-ring-glow), var(--gold-glow);
+    }
+
+    .identity-card::after {
+      content: "";
+      position: absolute;
+      z-index: 5;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(118deg, transparent 15%, var(--colour-sheen-overlay) 42%, transparent 61%);
+      mix-blend-mode: screen;
+    }
+
+    .identity-card.is-tilting {
+      --tilt-z: var(--tilt-lift);
+      box-shadow: 0 22px 44px var(--colour-shadow), 0 7px 14px var(--colour-shadow-lifted), inset 0 var(--edge-width) 0 var(--colour-card-inner-edge-lifted);
+    }
+
+    /* =========================================================
+       LEFT SIDE — PHOTO AND IDENTITY
+       ========================================================= */
+    .profile {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--profile-gap);
+      padding-right: var(--column-gap);
+      border-right: var(--divider-width) solid var(--colour-line);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: min(var(--photo-size), 100%);
+      aspect-ratio: 1;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border: var(--edge-width) solid var(--colour-photo-edge);
+      border-radius: var(--photo-radius);
+      background: var(--colour-card-deep);
+      box-shadow: var(--photo-shadow);
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center var(--photo-position-y);
+    }
+
+    .initials-fallback {
+      position: absolute;
+      inset: var(--fallback-inset);
+      display: none;
+      place-items: center;
+      border-radius: var(--fallback-radius);
+      color: var(--colour-fallback-text);
+      font-size: var(--font-monogram-size);
+      font-weight: var(--font-weight-bold);
+      background: linear-gradient(145deg, var(--colour-gold-light), var(--colour-fallback));
+    }
+
+    .photo-frame.image-failed .profile-photo {
+      display: none;
+    }
+
+    .photo-frame.image-failed .initials-fallback {
+      display: grid;
+    }
+
+    .full-name {
+      max-width: 100%;
+      margin: 0;
+      overflow-wrap: anywhere;
+      color: var(--colour-beige-soft);
+      font-size: var(--font-name-size);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-name);
+      line-height: var(--line-height-tight);
+      text-shadow: 0 1px 7px var(--colour-name-shadow);
+    }
+
+    .role,
+    .organisation {
+      max-width: 100%;
+      margin: 0;
+      line-height: var(--line-height-tight);
+    }
+
+    .role {
+      color: var(--colour-ink);
+      font-size: var(--font-role-size);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .organisation {
+      color: var(--colour-gold-light);
+      font-size: var(--font-organisation-size);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-label);
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       RIGHT SIDE — CONTACT DETAILS AND SOCIAL LINKS
+       ========================================================= */
+    .details {
+      position: relative;
+      z-index: 6;
+      display: grid;
+      min-width: 0;
+      grid-template-rows: 1fr auto;
+    }
+
+    .brand-mark {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--brand-gap);
+      color: var(--colour-gold-light);
+      font-size: var(--font-brand-size);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-brand);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .brand-mark svg {
+      width: var(--logo-mark-size);
+      height: var(--logo-mark-size);
+      filter: drop-shadow(var(--gold-glow));
+    }
+
+    .contact-list {
+      display: grid;
+      align-content: start;
+      gap: var(--contact-gap);
+      margin: var(--contact-list-top-space) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-item {
+      min-width: 0;
+      border-bottom: var(--divider-width) solid var(--colour-line);
+    }
+
+    .contact-item:last-child {
+      border-bottom: 0;
+    }
+
+    .contact-link,
+    .contact-static {
+      display: flex;
+      min-width: 0;
+      min-height: var(--contact-min-height);
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--contact-padding-block) var(--contact-padding-inline);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contact-link {
+      min-height: var(--tap-size);
+    }
+
+    .contact-label {
+      color: var(--colour-label);
+      font-size: var(--font-contact-label-size);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-label);
+      line-height: var(--line-height-tight);
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      min-width: 0;
+      overflow: hidden;
+      color: var(--colour-ink);
+      font-size: var(--font-contact-value-size);
+      font-weight: var(--font-weight-regular);
+      line-height: var(--line-height-normal);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .contact-link:hover .contact-value {
+      color: var(--colour-gold-light);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--social-gap);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .social-link,
+    .social-disabled {
+      display: grid;
+      width: var(--tap-size);
+      height: var(--tap-size);
+      flex: 0 0 var(--tap-size);
+      place-items: center;
+      border-radius: var(--social-radius);
+    }
+
+    .social-link {
+      color: var(--colour-beige-soft);
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      color: var(--colour-gold-light);
+      background: var(--colour-social-hover);
+    }
+
+    .social-disabled {
+      color: var(--colour-disabled);
+      background: var(--colour-disabled-bg);
+      cursor: not-allowed;
+      opacity: 0.62;
+    }
+
+    .social-link svg,
+    .social-disabled svg {
+      width: var(--icon-size);
+      height: var(--icon-size);
+      fill: currentColor;
+    }
+
+    /* =========================================================
+       KEYBOARD FOCUS AND PRINT BUTTON
+       ========================================================= */
+    a:focus-visible,
+    button:focus-visible {
+      outline: var(--focus-width) solid var(--colour-focus);
+      outline-offset: var(--focus-offset);
+    }
+
+    .print-button {
+      min-height: var(--button-min-height);
+      padding: 0 var(--button-padding-inline);
+      border: var(--edge-width) solid var(--colour-button-edge);
+      border-radius: var(--button-radius);
+      color: var(--colour-button-text);
+      font: var(--font-weight-bold) var(--font-button-size)/1 var(--font-family);
+      background: linear-gradient(135deg, var(--colour-beige-soft), var(--colour-gold));
+      box-shadow: var(--button-shadow);
+      cursor: pointer;
+    }
+
+    .print-button:hover {
+      filter: brightness(1.06);
+    }
+
+    .print-button:active {
+      transform: translateY(var(--button-active-shift));
+    }
+
+    /* =========================================================
+       SMALL PHONE ADJUSTMENTS
+       ========================================================= */
+    @media (max-width: 560px) {
+      :root {
+        --page-padding: 8px;
+        --photo-size: 78px;
+        --font-name-size: 16px;
+        --font-role-size: 9.4px;
+        --font-organisation-size: 8.6px;
+        --font-contact-label-size: 6.4px;
+        --font-contact-value-size: 8.3px;
+        --font-brand-size: 7px;
+        --logo-mark-size: 18px;
+        --decorative-ring-size: 116px;
+        --contact-list-top-space: 14px;
+        --contact-min-height: 28px;
+        --tap-size: 44px;
+        --icon-size: 18px;
+        --column-gap: 7px;
+        --card-padding-top: 10px;
+        --card-padding-bottom: 9px;
+        --card-padding-left: 8px;
+        --card-padding-right: 8px;
+        --profile-gap: 5px;
+      }
+    }
+
+    /* =========================================================
+       REDUCED MOTION — no tilt or motion
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .identity-card,
+      .print-button {
+        transition: none;
+        transform: none !important;
+      }
+
+      body::before,
+      body::after {
+        animation: none;
+      }
+    }
+
+    /* =========================================================
+       TRUE-SIZE CARD-ONLY PRINTING
+       ========================================================= */
+    @page {
+      size: 85.6mm 54mm;
+      margin: 0;
+    }
+
+    @media print {
+      :root {
+        --stage-width: var(--card-width);
+        --stage-height: var(--card-height);
+        --photo-size: 78px;
+        --logo-mark-size: 18px;
+        --decorative-ring-size: 116px;
+        --contact-min-height: 28px;
+        --tap-size: 44px;
+        --icon-size: 18px;
+        --card-padding-top: 10px;
+        --card-padding-right: 10px;
+        --card-padding-bottom: 9px;
+        --card-padding-left: 10px;
+        --column-gap: 9px;
+        --profile-gap: 5px;
+        --brand-gap: 4px;
+        --contact-list-top-space: 14px;
+        --font-name-size: 16px;
+        --font-role-size: 9.4px;
+        --font-organisation-size: 8.6px;
+        --font-contact-label-size: 6.4px;
+        --font-contact-value-size: 8.5px;
+        --font-monogram-size: 25px;
+        --font-brand-size: 7px;
+      }
+
+      html,
+      body {
+        width: var(--card-width);
+        min-height: var(--card-height);
+        height: var(--card-height);
+        padding: 0;
+        overflow: hidden;
+        background: transparent;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        display: block;
+      }
+
+      body::before,
+      body::after {
+        display: none;
+      }
+
+      .card-presentation,
+      .card-stage {
+        display: block;
+        width: var(--card-width);
+        height: var(--card-height);
+      }
+
+      .identity-card {
+        width: var(--card-width);
+        height: var(--card-height);
+        border-radius: var(--card-radius);
+        box-shadow: none;
+        transform: none !important;
+      }
+
+      .print-button {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =========================================================
+       CARD CONTENT — edit your personal details in this section
+       ========================================================= -->
+  <main class="card-presentation" aria-label="Abir Wafa identity card">
+    <div class="card-stage">
+      <article class="identity-card" id="identity-card" aria-labelledby="card-name">
+        <!-- Left side: photograph, name, role and organisation -->
+        <section class="profile" aria-label="Profile">
+          <div class="photo-frame" id="photo-frame">
+            <img
+              class="profile-photo"
+              id="profile-photo"
+              src="https://raw.githubusercontent.com/Abeerahmedwafa123/Global-Voices/main/Instructor's%20Photo.jpeg"
+              alt="Portrait photograph of Abir Wafa"
+            >
+            <span class="initials-fallback" aria-hidden="true">AW</span>
+          </div>
+
+          <h1 class="full-name" id="card-name">Abir wafa</h1>
+          <p class="role">Head of EdTech</p>
+          <p class="organisation">Edulixa</p>
+        </section>
+
+        <!-- Right side: brand, contact details and social accounts -->
+        <section class="details" aria-label="Contact details">
+          <div class="brand-mark" aria-label="Edulixa">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 2.8 14.8 9l6.7.6-5.1 4.4 1.5 6.5L12 17.1l-5.9 3.4 1.5-6.5-5.1-4.4L9.2 9 12 2.8Z"/>
+              <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+            </svg>
+            <span>Edulixa</span>
+          </div>
+
+          <ul class="contact-list">
+            <li class="contact-item">
+              <a
+                class="contact-link"
+                href="https://wa.me/201104782680"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open WhatsApp chat with Abir Wafa at 00201104782680"
+              >
+                <span class="contact-label">Phone · WhatsApp</span>
+                <span class="contact-value">00201104782680</span>
+              </a>
+            </li>
+            <li class="contact-item">
+              <a
+                class="contact-link"
+                href="mailto:abeerahmedwafa@gmail.com"
+                aria-label="Email Abir Wafa at abeerahmedwafa@gmail.com"
+              >
+                <span class="contact-label">Email</span>
+                <span class="contact-value">abeerahmedwafa@gmail.com</span>
+              </a>
+            </li>
+            <li class="contact-item">
+              <div class="contact-static">
+                <span class="contact-label">City · Country</span>
+                <span class="contact-value">Egypt</span>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Social icons: Instagram is grey because no address was supplied -->
+          <ul class="social-links" aria-label="Social media accounts">
+            <li>
+              <a
+                class="social-link"
+                href="https://www.linkedin.com/in/abeer-wafa-abir2014"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Abir Wafa on LinkedIn in a new tab"
+                title="LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5.2 3.7a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.4 9.2H7v11.4H3.4V9.2Zm5.8 0h3.4v1.6h.1c.5-.9 1.7-2 3.5-2 3.8 0 4.5 2.5 4.5 5.7v6.1h-3.6v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.5H9.6V9.2h-.4Z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <span
+                class="social-disabled"
+                aria-label="Instagram address not provided"
+                aria-disabled="true"
+                title="Instagram address not provided"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2Zm-.1 2A3.1 3.1 0 0 0 4 7.1v9.8A3.1 3.1 0 0 0 7.1 20h9.8a3.1 3.1 0 0 0 3.1-3.1V7.1A3.1 3.1 0 0 0 16.9 4H7.1Zm10.2 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+                </svg>
+              </span>
+            </li>
+            <li>
+              <a
+                class="social-link"
+                href="https://www.facebook.com/abeer.wafa.5"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Abir Wafa on Facebook in a new tab"
+                title="Facebook"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M13.8 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.7 1.8-1.7h1.9V2.5c-.3 0-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.8v2.4H7V13h3v9h3.8Z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="social-link"
+                href="https://www.tiktok.com/@abeerahmed.wafa?is_from_webapp=1&amp;sender_device=pc"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Abir Wafa on TikTok in a new tab"
+                title="TikTok"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15.5 2c.3 2.2 1.6 3.6 3.8 3.8V9a7.1 7.1 0 0 1-3.8-1.1v6.2a6.1 6.1 0 1 1-5.3-6v3.3a2.9 2.9 0 1 0 2.1 2.8V2h3.2Z"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </div>
+
+    <!-- This button is hidden on paper; printing includes only the card -->
+    <button class="print-button" id="print-button" type="button">Print identity card</button>
+  </main>
+
+  <script>
+    /* =========================================================
+       IMAGE FALLBACK — show initials if the online photo fails
+       ========================================================= */
+    const profilePhoto = document.getElementById('profile-photo');
+    const photoFrame = document.getElementById('photo-frame');
+
+    function showInitialsFallback() {
+      photoFrame.classList.add('image-failed');
+    }
+
+    profilePhoto.addEventListener('error', showInitialsFallback);
+
+    if (profilePhoto.complete && profilePhoto.naturalWidth === 0) {
+      showInitialsFallback();
+    }
+
+    /* =========================================================
+       SUBTLE POINTER TILT — disabled when reduced motion is set
+       ========================================================= */
+    const card = document.getElementById('identity-card');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function resetTilt() {
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+      card.classList.remove('is-tilting');
+    }
+
+    function tiltCard(event) {
+      if (reducedMotion.matches || event.pointerType === 'touch') {
+        return;
+      }
+
+      const bounds = card.getBoundingClientRect();
+      const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+      const maximumTilt = Number.parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--tilt-maximum')
+      );
+
+      card.style.setProperty('--tilt-x', `${vertical * -maximumTilt}deg`);
+      card.style.setProperty('--tilt-y', `${horizontal * maximumTilt}deg`);
+      card.classList.add('is-tilting');
+    }
+
+    card.addEventListener('pointermove', tiltCard);
+    card.addEventListener('pointerleave', resetTilt);
+    card.addEventListener('pointercancel', resetTilt);
+    reducedMotion.addEventListener('change', resetTilt);
+
+    /* =========================================================
+       PRINTING — the print stylesheet keeps only the true-size card
+       ========================================================= */
+    document.getElementById('print-button').addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
